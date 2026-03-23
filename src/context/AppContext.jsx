@@ -1,19 +1,19 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useState } from 'react';
 
 const AppContext = createContext();
 
-export const useApp = () => {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useApp must be used within AppProvider');
-  }
-  return context;
-};
+export default AppContext;
 
 export const AppProvider = ({ children }) => {
   // User authentication state
-  const [user, setUser] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem('user');
+    return saved ? JSON.parse(saved) : null;
+  });
+  const [isAdmin, setIsAdmin] = useState(() => {
+    const saved = localStorage.getItem('user');
+    return saved ? JSON.parse(saved).isAdmin || false : false;
+  });
   
   // Products state (will be managed by admin)
   const [products, setProducts] = useState([
@@ -106,16 +106,6 @@ export const AppProvider = ({ children }) => {
   // Shopping cart
   const [cart, setCart] = useState([]);
   
-  // Load user from localStorage
-  useEffect(() => {
-    const savedUser = localStorage.getItem('user');
-    if (savedUser) {
-      const userData = JSON.parse(savedUser);
-      setUser(userData);
-      setIsAdmin(userData.isAdmin || false);
-    }
-  }, []);
-  
   // Auth functions
   const login = (email, password, isAdminLogin = false) => {
     // Mock login - replace with Cognito later
@@ -125,7 +115,7 @@ export const AppProvider = ({ children }) => {
       setIsAdmin(true);
       localStorage.setItem('user', JSON.stringify(adminUser));
       return { success: true, isAdmin: true };
-    } else if (!isAdminLogin) {
+    } else if (!isAdminLogin && password === 'password') {
       const normalUser = { email, isAdmin: false, name: email.split('@')[0] };
       setUser(normalUser);
       setIsAdmin(false);

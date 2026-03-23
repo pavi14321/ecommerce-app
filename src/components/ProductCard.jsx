@@ -1,5 +1,5 @@
 import { ShoppingCart, Star } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks/useApp';
 import { useNavigate } from 'react-router-dom';
 
 const ProductCard = ({ product }) => {

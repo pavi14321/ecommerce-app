@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks/useApp';
 import ProductCard from '../components/ProductCard';
 import { ChevronRight, TrendingUp, Sparkles, Tag } from 'lucide-react';
 import { Link } from 'react-router-dom';

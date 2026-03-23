@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks/useApp';
 import { 
   Package, Plus, Edit2, Trash2, X, Save, 
   LayoutDashboard, Tag, FolderOpen, LogOut,
