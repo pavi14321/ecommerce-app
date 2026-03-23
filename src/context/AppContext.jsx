@@ -126,6 +126,9 @@ export const AppProvider = ({ children }) => {
   };
   
   const signup = (email, password) => {
+    if (!password || password.length < 6) {
+      return { success: false, message: 'Password must be at least 6 characters' };
+    }
     // Mock signup - replace with Cognito later
     const newUser = { email, isAdmin: false, name: email.split('@')[0] };
     setUser(newUser);
